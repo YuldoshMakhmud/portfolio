@@ -1,38 +1,895 @@
-.App {
+/* ========= NAVBAR ========= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: #0d0d0d;
+  border-bottom: 3px solid #f0a500;
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f0a500;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #f5f5f0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #f0a500;
+}
+
+/* ========= HERO ========= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 40px,
+    #f0a500 40px,
+    #f0a500 42px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    #f0a500 40px,
+    #f0a500 42px
+  );
+}
+
+.hero-content {
+  max-width: 700px;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #f0a500;
+  color: #0d0d0d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+  box-shadow: 4px 4px 0 #b87800;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  color: #f5f5f0;
+}
+
+.hero h1 span {
+  color: #f0a500;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: #888;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #f0a500;
+  color: #0d0d0d;
+  border: none;
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #b87800;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #b87800;
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #b87800;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #f5f5f0;
+  border: 2px solid #f5f5f0;
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #444;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #444;
+  color: #f0a500;
+  border-color: #f0a500;
+}
+
+/* ========= LEGO BRICKS DECORATION ========= */
+.lego-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 60px;
+}
+
+.lego-brick {
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.5);
+}
+
+.lego-brick::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 10px;
+  border-radius: 3px 3px 0 0;
+  background: inherit;
+  filter: brightness(1.2);
+}
+
+.brick-gold { background: #f0a500; }
+.brick-blue { background: #1a56db; }
+.brick-dark { background: #2a2a2a; border: 1px solid #444; }
+.brick-red { background: #cc2200; }
+.brick-green { background: #1a7a3f; }
+
+/* ========= SECTION COMMON ========= */
+section {
+  padding: 100px 60px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f0a500;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 60px;
+  color: #f5f5f0;
+}
+
+.section-title span {
+  color: #f0a500;
+}
+
+/* ========= SKILLS ========= */
+.skills-section {
+  background: #111;
+  border-top: 3px solid #222;
+  border-bottom: 3px solid #222;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.skill-brick {
+  background: #1a1a1a;
+  border: 2px solid #2a2a2a;
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.skill-brick:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #000;
+  border-color: #f0a500;
+}
+
+.skill-brick::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 10px;
+  background: #f0a500;
+  border-radius: 3px 3px 0 0;
+}
+
+.skill-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.skill-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f5f5f0;
+}
+
+.skill-level {
+  font-size: 0.7rem;
+  color: #888;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ========= PROJECTS ========= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: #141414;
+  border: 2px solid #222;
+  padding: 32px;
+  box-shadow: 5px 5px 0 #000;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #f0a500;
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #000;
+  border-color: #f0a500;
+}
+
+.project-platform {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f0a500;
+  margin-bottom: 14px;
+}
+
+.project-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f5f5f0;
+  margin-bottom: 12px;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: #888;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tag {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  color: #aaa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  letter-spacing: 0.5px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f0a500;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.project-link:hover {
+  border-color: #f0a500;
+}
+
+/* ========= EDUCATION ========= */
+.education-section {
+  background: #111;
+  border-top: 3px solid #222;
+  border-bottom: 3px solid #222;
+}
+
+.edu-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 700px;
+}
+
+.edu-card {
+  display: flex;
+  gap: 24px;
+  background: #1a1a1a;
+  border: 2px solid #2a2a2a;
+  padding: 28px;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.edu-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+  border-color: #f0a500;
+}
+
+.edu-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.edu-year {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #f0a500;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.edu-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f5f5f0;
+  margin-bottom: 4px;
+}
+
+.edu-sub {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* ========= CONTACT ========= */
+.contact-section {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
+.contact-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-text {
+  color: #888;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid #2a2a2a;
+  color: #f5f5f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 #000;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, color 0.15s;
+  background: #141414;
+}
+
+.contact-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #000;
+  border-color: #f0a500;
+  color: #f0a500;
+}
+
+/* ========= FOOTER ========= */
+footer {
+  border-top: 3px solid #1a1a1a;
+  padding: 28px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #444;
+  font-size: 0.8rem;
+}
+
+footer span {
+  color: #f0a500;
+}
+
+/* ========= UZBEK ORNAMENT DIVIDER ========= */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: #1e1e1e;
+}
+
+.ornament-symbol {
+  color: #f0a500;
+  font-size: 1rem;
+}
+
+/* ========= JERSEY LEGO BUILDER ========= */
+.jersey-section {
+  background: #080808;
+  padding: 100px 60px;
+  border-top: 3px solid #1a1a1a;
+  border-bottom: 3px solid #1a1a1a;
+}
+
+.jersey-section-header {
+  margin-bottom: 32px;
+}
+
+.j-desc {
+  color: #888;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 620px;
+  margin-top: -22px;
+  margin-bottom: 0;
+}
+
+/* Color picker */
+.j-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.j-picker-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.j-color-picker {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.j-color-opt {
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.8);
+  transition: transform 0.12s, box-shadow 0.12s;
+  outline: none;
+}
+
+.j-color-opt::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 6px;
+  background: inherit;
+  border-radius: 2px 2px 0 0;
+  filter: brightness(1.25);
+}
+
+.j-color-opt:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.8);
+}
+
+.j-color-active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 0px 0 rgba(0,0,0,0.8), 0 0 0 2px #fff !important;
+}
+
+.j-preview {
+  width: 38px;
+  height: 24px;
+  border-radius: 3px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.7);
+  position: relative;
+  margin-left: 8px;
+}
+
+.j-preview::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 17px;
+  height: 7px;
+  background: inherit;
+  border-radius: 2px 2px 0 0;
+  filter: brightness(1.25);
+}
+
+/* Three jerseys layout */
+.jerseys-wrap {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.jersey-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Jersey header (flag + name) */
+.jersey-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.jersey-flag {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.jersey-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f5f5f0;
+}
+
+.jersey-sub {
+  font-size: 0.7rem;
+  color: #555;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* LEGO jersey grid */
+.jersey-grid {
+  display: grid;
+  grid-template-columns: repeat(14, 20px);
+  grid-template-rows: repeat(28, 14px);
+  gap: 2px;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+}
+
+/* Background cell — transparent spacer */
+.j-cell.j-bg {
+  background: transparent;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Jersey brick cell */
+.j-cell.j-on {
+  position: relative;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.1s;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Lego nub on top */
+.j-cell.j-on::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 4px;
+  background: inherit;
+  border-radius: 2px 2px 0 0;
+  filter: brightness(1.3);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.j-cell.j-on:hover {
+  filter: brightness(1.25) saturate(1.2);
+  transform: translateY(-2px);
+  z-index: 4;
+}
+
+/* Place animation */
+@keyframes jDrop {
+  0%   { transform: translateY(-12px) scale(0.85); opacity: 0.5; }
+  55%  { transform: translateY(3px) scale(1.07); }
+  75%  { transform: translateY(-1px) scale(0.99); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.j-anim {
+  animation: jDrop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 8;
+}
+
+/* Reset button per jersey */
+.j-reset-btn {
+  background: transparent;
+  border: 1px solid #222;
+  color: #444;
+  padding: 6px 16px;
+  font-size: 0.72rem;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.j-reset-btn:hover {
+  border-color: #cc2200;
+  color: #cc2200;
+}
+
+.j-note {
+  text-align: center;
+  font-size: 0.68rem;
+  color: #2a2a2a;
+  margin-top: 8px;
+}
+
+/* ========= LEGO LANG SWITCHER ========= */
+.lang-switcher {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.lang-brick {
+  position: relative;
+  width: 54px;
+  height: 36px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.6);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  opacity: 0.5;
 }
 
-.App-link {
-  color: #61dafb;
+/* lego nub on top */
+.lang-brick::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 9px;
+  border-radius: 3px 3px 0 0;
+  background: inherit;
+  filter: brightness(1.25);
+  box-shadow: 0 -2px 0 rgba(0,0,0,0.3);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.lang-brick.brick-gold { background: #f0a500; color: #0d0d0d; }
+.lang-brick.brick-blue { background: #1a56db; color: #fff; }
+.lang-brick.brick-red  { background: #cc2200; color: #fff; }
+
+.lang-flag {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.lang-code {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* active state — brick is "placed" / pressed down */
+.lang-brick.lang-active {
+  opacity: 1;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.6);
+}
+
+.lang-brick:not(.lang-active):hover {
+  opacity: 0.8;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 rgba(0,0,0,0.6);
+}
+
+/* build animation — lego drop & bounce */
+@keyframes legoBuild {
+  0%   { transform: translateY(-18px); box-shadow: 0 20px 0 rgba(0,0,0,0.6); opacity: 0.6; }
+  50%  { transform: translateY(5px);  box-shadow: 0 0px 0 rgba(0,0,0,0.6); }
+  70%  { transform: translateY(-3px); box-shadow: 0 5px 0 rgba(0,0,0,0.6); }
+  85%  { transform: translateY(2px);  box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+  100% { transform: translateY(3px);  box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+}
+
+.lang-brick.lang-build {
+  animation: legoBuild 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* page content fade on lang switch */
+.app {
+  animation: pageFade 0.3s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+/* hero lego bricks entrance */
+.lego-brick {
+  animation: brickDrop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes brickDrop {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 24px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-links {
+    display: none;
+  }
+
+  .jersey-section {
+    padding: 80px 16px;
+  }
+
+  .jerseys-wrap {
+    gap: 24px;
+  }
+
+  .jersey-grid {
+    grid-template-columns: repeat(14, 16px);
+    grid-template-rows: repeat(28, 11px);
+    gap: 1px;
+  }
+
+  .j-cell.j-on::before {
+    height: 3px;
+    top: -3px;
+  }
+
+  .lang-switcher {
+    gap: 6px;
+  }
+
+  .lang-brick {
+    width: 44px;
+    height: 30px;
+  }
+
+  .hero {
+    padding: 100px 24px 60px;
+  }
+
+  section {
+    padding: 80px 24px;
+  }
+
+  footer {
+    padding: 24px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
   }
 }
